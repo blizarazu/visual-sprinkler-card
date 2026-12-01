@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <pattern id="grass" width="56" height="56" patternUnits="userSpaceOnUse">
+      <rect width="56" height="56" fill="#46684b"/>
+      <rect width="28" height="56" fill="#4c7050"/>
+    </pattern>
+    <pattern id="pavers" width="48" height="32" patternUnits="userSpaceOnUse">
+      <rect width="48" height="32" fill="#b3a98f"/>
+      <path d="M0 0H48 M0 16H48 M0 0V16 M24 16V32" fill="none" stroke="#9e947d"/>
+    </pattern>
+    <g id="plant">
+      <circle r="13" fill="#336448"/>
+      <circle cx="-4" cy="-2" r="7" fill="#63996b"/>
+      <circle cx="4" cy="3" r="5" fill="#80a876"/>
+    </g>
+  </defs>
+  <rect width="800" height="500" fill="#d0c8b3"/>
+  <rect x="22" y="22" width="756" height="456" rx="8" fill="url(#pavers)"/>
+  <rect x="40" y="42" width="544" height="416" rx="17" fill="#62584b"/>
+  <rect x="72" y="74" width="480" height="352" rx="8" fill="url(#grass)"/>
+  <rect x="614" y="70" width="128" height="146" rx="8" fill="#62584b" stroke="#867354" stroke-width="8"/>
+  <rect x="614" y="270" width="128" height="146" rx="8" fill="#62584b" stroke="#867354" stroke-width="8"/>
+  <g>
+    <use href="#plant" x="76" y="59"/><use href="#plant" x="132" y="59"/>
+    <use href="#plant" x="188" y="59"/><use href="#plant" x="244" y="59"/>
+    <use href="#plant" x="300" y="59"/><use href="#plant" x="356" y="59"/>
+    <use href="#plant" x="412" y="59"/><use href="#plant" x="468" y="59"/>
+    <use href="#plant" x="524" y="59"/>
+    <use href="#plant" x="647" y="102"/><use href="#plant" x="710" y="102"/>
+    <use href="#plant" x="647" y="145"/><use href="#plant" x="710" y="145"/>
+    <use href="#plant" x="647" y="185"/><use href="#plant" x="710" y="185"/>
+    <use href="#plant" x="647" y="301"/><use href="#plant" x="710" y="301"/>
+    <use href="#plant" x="647" y="343"/><use href="#plant" x="710" y="343"/>
+    <use href="#plant" x="647" y="384"/><use href="#plant" x="710" y="384"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "Visual Sprinkler Card",
+  "render_readme": true,
+  "filename": "visual-sprinkler-card.js",
+  "homeassistant": "2026.8.0"
+}

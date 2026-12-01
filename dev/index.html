@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual Sprinkler Card · Demo</title>
+    <style>
+      body {
+        font:
+          16px system-ui,
+          sans-serif;
+        margin: 0;
+        background: #edf1ee;
+        color: #182422;
+      }
+      header,
+      main {
+        max-width: 1180px;
+        margin-inline: auto;
+        padding-inline: 16px;
+      }
+      header {
+        padding-block: 16px 4px;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin: 0 0 12px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+        align-items: start;
+        gap: 16px;
+        padding-block: 12px 24px;
+      }
+      section {
+        background: white;
+        border: 1px solid #d6dfd9;
+        padding: 14px;
+        border-radius: 14px;
+        min-width: 0;
+      }
+      details {
+        margin-block-start: 12px;
+      }
+      pre {
+        max-height: 260px;
+        overflow: auto;
+        font-size: 0.8em;
+      }
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <script type="module">
+      import { createMockHass } from "./mock-hass.js";
+      import "../dist/visual-sprinkler-card.js";
+
+      const language = new URLSearchParams(location.search).get("lang") || navigator.language;
+      document.documentElement.lang = language;
+      const spanish = language.startsWith("es");
+      document.querySelector("#dashboard-title").textContent = spanish
+        ? "Riego del jardín"
+        : "Garden irrigation";
+      document.querySelector("#editor-title").textContent = spanish
+        ? "Editor del plano"
+        : "Plan editor";
+      document.querySelector("summary").textContent = spanish
+        ? "Configuración JSON"
+        : "JSON configuration";
+
+      const card = document.querySelector("visual-sprinkler-card");
+      const editor = document.querySelector("visual-sprinkler-card-editor");
+      const hass = createMockHass(language, () => {
+        card.hass = { ...hass };
+      });
+      card.hass = hass;
+      editor.hass = hass;
+
+      const config = {
+        type: "custom:visual-sprinkler-card",
+        image: "./demo-plan.svg",
+        canvas: { width: 800, height: 500 },
+        show_coverage_button: true,
+        zones: [
+          { entity: "valve.demo_lawn", color: "#68DBFF" },
+          { entity: "valve.demo_border", color: "#F9D778" },
+          { entity: "valve.demo_beds", color: "#E2B9FF" },
+        ],
+        sprinklers: [
+          {
+            zone: "valve.demo_lawn",
+            x: 17,
+            y: 25,
+            radius: 34,
+            arc: 105,
+            heading: 120,
+            type: "rotor",
+          },
+          {
+            zone: "valve.demo_border",
+            x: 57,
+            y: 69,
+            radius: 29,
+            arc: 92,
+            heading: 312,
+            type: "spray",
+          },
+        ],
+        drip_lines: [
+          {
+            zone: "valve.demo_beds",
+            points: [
+              [81, 19],
+              [81, 38],
+              [89, 38],
+              [89, 19],
+            ],
+          },
+          {
+            zone: "valve.demo_beds",
+            points: [
+              [81, 59],
+              [81, 78],
+              [89, 78],
+              [89, 59],
+            ],
+          },
+        ],
+      };
+
+      function renderConfig(next) {
+        card.setConfig(next);
+        editor.setConfig(next);
+        document.querySelector("pre").textContent = JSON.stringify(next, null, 2);
+      }
+      renderConfig(config);
+      editor.addEventListener("config-changed", (event) => renderConfig(event.detail.config));
+    </script>
+  </head>
+  <body>
+    <header><h1>Visual Sprinkler Card</h1></header>
+    <main>
+      <section aria-labelledby="dashboard-title">
+        <h2 id="dashboard-title"></h2>
+        <visual-sprinkler-card></visual-sprinkler-card>
+      </section>
+      <section aria-labelledby="editor-title">
+        <h2 id="editor-title"></h2>
+        <visual-sprinkler-card-editor></visual-sprinkler-card-editor>
+        <details>
+          <summary></summary>
+          <pre></pre>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

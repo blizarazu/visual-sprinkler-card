@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.worktrees/
+*.tgz
+dev/mock-hass.js
+dev/mock-hass.js.map
+.env
+.env.*
+!.env.example
+.storage/
+secrets.yaml
+*.pem
+*.key
+.claude/settings.local.json
+docs/planning/
