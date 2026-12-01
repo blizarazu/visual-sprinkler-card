@@ -1,14 +1,20 @@
 # Visual Sprinkler Card
 
+![Visual Sprinkler Card icon showing a sprinkler watering grass](docs/icon.png)
+
 A dashboard card for Home Assistant that shows sprinkler heads and drip lines on a garden photo or plan. It animates sprinklers and drip lines as their zones report watering. The visual editor lets you place heads, set their reach and direction, and draw drip lines.
 
 ![Home Assistant dashboard with two sprinklers at the upper corners of the lawn, one at the lower edge, and drip lines along the border and planting beds](docs/demo.png)
 
 The screenshots show the [example configuration](#example) running in Home Assistant 2026.11.2 with test entities and a [generated image of a fictional garden](docs/demo-garden.webp).
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
-<!-- ha-marketplace:exclude-start -->
+[![Open Visual Sprinkler Card in My Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=blizarazu&repository=visual-sprinkler-card&category=plugin)
+
+Open the card with the button above, then select **Install** in the Marketplace or **Download** in HACS. You can also follow the steps below.
 
 ### Home Assistant Marketplace (2026.11 and later)
 
