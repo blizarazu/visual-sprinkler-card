@@ -129,49 +129,15 @@ export class VisualSprinklerCard extends LitElement {
       left: clamp(22px, var(--map-x), calc(100% - 22px));
       top: clamp(22px, var(--map-y), calc(100% - 22px));
       transform: translate(-50%, -50%);
-      display: grid;
-      place-items: center;
       width: 44px;
       height: 44px;
       padding: 0;
       background: transparent;
-      color: white;
-      border-radius: 50%;
+      border-radius: var(--ha-border-radius-sm, 4px);
     }
     .map-button:hover,
     .map-button:focus-visible {
       z-index: 1;
-    }
-    .map-button .symbol {
-      position: relative;
-      min-width: 26px;
-      height: 26px;
-      display: grid;
-      place-items: center;
-      padding-inline: 2px;
-      box-sizing: border-box;
-      border-radius: 50%;
-      background: #142225;
-      border: 2px solid var(--zone-color);
-      box-shadow:
-        0 0 0 1px #142225,
-        0 1px 4px #0008;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .map-state {
-      position: absolute;
-      inset-inline-end: -6px;
-      inset-block-end: -3px;
-      display: grid;
-      place-items: center;
-      width: 13px;
-      height: 13px;
-      background: #142225;
-      border: 1px solid var(--zone-color);
-      border-radius: 50%;
-      font-size: 10px;
     }
     .coverage-toggle {
       position: absolute;
@@ -405,7 +371,7 @@ export class VisualSprinklerCard extends LitElement {
     }
   }
 
-  private _zoneButton(zone: ZoneConfig, number: number, anchor?: Point) {
+  private _zoneButton(zone: ZoneConfig, anchor?: Point) {
     const { name, state } = this._statuses.get(zone.entity)!;
     const t = messages(this._hass);
     const pending = this._commands.get(zone.entity);
@@ -424,16 +390,16 @@ export class VisualSprinklerCard extends LitElement {
     const disabled =
       this.preview || shown === "opening" || shown === "closing" || shown === "unavailable";
     const label = disabled ? `${name} · ${statusText}` : `${name} · ${statusText} · ${action}`;
-    const symbol = { active: "●", idle: "○", opening: "…", closing: "…", unavailable: "–" }[shown];
 
     return html`
       <button
         type="button"
         class=${anchor ? "map-button" : "zone-button"}
-        style=${styleMap({
-          "--zone-color": zone.color,
-          ...(anchor ? { "--map-x": `${anchor[0]}%`, "--map-y": `${anchor[1]}%` } : {}),
-        })}
+        style=${styleMap(
+          anchor
+            ? { "--map-x": `${anchor[0]}%`, "--map-y": `${anchor[1]}%` }
+            : { "--zone-color": zone.color },
+        )}
         data-entity=${zone.entity}
         data-state=${shown}
         aria-label=${label}
@@ -443,9 +409,7 @@ export class VisualSprinklerCard extends LitElement {
       >
         ${
           anchor
-            ? html`<span class="symbol" aria-hidden="true"
-                >${number}<span class="map-state">${symbol}</span></span
-              >`
+            ? nothing
             : html`<span class="zone-dot" aria-hidden="true"></span>
                 <span class="zone-info">${name}<small>${statusText}</small></span>`
         }
@@ -467,9 +431,8 @@ export class VisualSprinklerCard extends LitElement {
         openZones.add(entity);
       }
     }
-    const zones = [...this._statuses.keys()].map((entity, index) => ({
+    const zones = [...this._statuses.keys()].map((entity) => ({
       zone: config.zones.find((zone) => zone.entity === entity)!,
-      number: index + 1,
       anchor: zoneAnchor(config, entity),
     }));
     const legend = config.show_legend === false ? zones.filter(({ anchor }) => !anchor) : zones;
@@ -498,7 +461,7 @@ export class VisualSprinklerCard extends LitElement {
               : repeat(
                   zones.filter(({ anchor }) => anchor),
                   ({ zone }) => zone.entity,
-                  ({ zone, number, anchor }) => this._zoneButton(zone, number, anchor),
+                  ({ zone, anchor }) => this._zoneButton(zone, anchor),
                 )
           }
         </div>
@@ -509,7 +472,7 @@ export class VisualSprinklerCard extends LitElement {
                   ${repeat(
                     legend,
                     ({ zone }) => zone.entity,
-                    ({ zone, number }) => this._zoneButton(zone, number),
+                    ({ zone }) => this._zoneButton(zone),
                   )}
                 </div>
               `

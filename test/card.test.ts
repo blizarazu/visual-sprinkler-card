@@ -150,12 +150,16 @@ describe("visual-sprinkler-card", () => {
     });
     await el.updateComplete;
     const button = el.shadowRoot.querySelector('.map-button[data-entity="switch.drip"]');
+    expect(button.textContent.trim()).toBe("");
+    expect(button.childElementCount).toBe(0);
+    expect(button.getAttribute("aria-label")).toBe("Drip · Off · Start watering");
     button.click();
     button.click();
     await el.updateComplete;
     expect(el.hass.callService).toHaveBeenCalledTimes(1);
     expect(el.hass.callService).toHaveBeenCalledWith("switch", "turn_on", { entity_id: entity });
     expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(button.getAttribute("aria-label")).toBe("Drip · Starting…");
     expect(el.shadowRoot.querySelector("[data-drip-flow]")).toBeNull();
 
     const hass = el.hass;
@@ -163,6 +167,7 @@ describe("visual-sprinkler-card", () => {
     await el.updateComplete;
     expect(el.shadowRoot.querySelector("[data-drip-flow]")).not.toBeNull();
     expect(button.getAttribute("aria-disabled")).toBe("false");
+    expect(button.getAttribute("aria-label")).toBe("Drip · Watering · Stop watering");
     button.click();
     expect(hass.callService).toHaveBeenLastCalledWith("switch", "turn_off", { entity_id: entity });
   });
