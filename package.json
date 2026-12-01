@@ -1,6 +1,6 @@
 {
   "name": "visual-sprinkler-card",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Home Assistant dashboard card for visualizing sprinkler and drip irrigation zones",
   "license": "MIT",
   "type": "module",

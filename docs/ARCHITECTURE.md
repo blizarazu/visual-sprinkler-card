@@ -10,7 +10,9 @@ Coordinates are percentages of the canvas. Horizontal and vertical positions sca
 
 [`renderPlan()`](../src/render/plan.ts) builds the shared SVG template from the configuration and the set of open zones. It draws the background image, drip traces, active water, head markers, and optional coverage. The canvas dimensions set the SVG viewBox. Marker sizes and stroke widths scale with the canvas width.
 
-The dashboard renders the SVG and optional zone buttons inside a themed `ha-card`. The editor nests the shared SVG in a viewport with the same viewBox and adds selection outlines, drag handles, and hit targets. Pointer coordinates from the editor convert to percentages before they are stored.
+The dashboard renders the SVG and zone controls inside a themed `ha-card`. For each mapped zone, a transparent button provides a keyboard target over its first sprinkler or over a middle segment of its first drip line. Pointer clicks on the visible sprinkler icons and drip traces use the same zone action. The legend displays names and states below the plan. Zones without a map position retain their legend buttons when the legend is disabled.
+
+The editor nests the shared SVG in a viewport with the same viewBox and adds selection outlines, drag handles, and hit targets. Pointer coordinates from the editor convert to percentages before they are stored.
 
 [`src/render/animation.ts`](../src/render/animation.ts) generates the CSS keyframes for each open sprinkler. A partial rotor sweeps back and forth with easing and a full-turn rotor spins continuously. Spray heads pulse opacity. Active drip runs animate the offset of dashes along the tubing. The reduced-motion styles replace these effects with static visuals. See [Sprinklers](../README.md#sprinklers) for the duration formulas.
 
@@ -23,6 +25,6 @@ The dashboard renders the SVG and optional zone buttons inside a themed `ha-card
 
 ## Build and verification
 
-Rollup produces a single JavaScript module with the Lit runtime, TypeScript helpers and selected Material Design Icons bundled. The local harness uses a separate mock of the Home Assistant frontend and the fictional SVG plan from the README example. The release workflow publishes the JavaScript module as the sole release asset.
+Rollup produces a single JavaScript module with the Lit runtime, TypeScript helpers and selected Material Design Icons bundled. The local harness uses mock Home Assistant entities and an illustrated SVG plan. The README example uses a generated garden image in Home Assistant. The release workflow publishes the JavaScript module as the sole release asset.
 
 The Vitest suite covers configuration parsing, geometry, animation, SVG output, dashboard interactions, editor and canvas behavior, and image uploads. See [Contributing](../CONTRIBUTING.md) for the local harness and release procedure.

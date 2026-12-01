@@ -21,7 +21,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000/dev/`. The harness uses a fictional garden plan and mock entities. Its valve buttons simulate state changes, and its JSON panel shows the current card configuration. Append `?lang=en` or `?lang=es` to choose the demo language. To rebuild after source changes, run `pnpm dev` in another terminal and reload the browser when the build completes.
 
-The harness exercises the visual editor and rendering. Test resource registration, the entity picker, and image uploads in a Home Assistant instance. Use a fictional layout and test entities for screenshots and examples. Before pushing to the public repository, review the staged files, commit history, author email and release assets for real entity IDs, layouts, image URLs, metadata and credentials.
+The harness exercises the visual editor and rendering. Test resource registration, the entity picker, and image uploads in a Home Assistant instance. For documentation screenshots, load the [README example](README.md#example) in a single-card panel view with its generated image and test helpers. Turn on the three zones for the dashboard capture and select the lower sprinkler in the editor to show its 180° coverage arc. Before pushing to the public repository, review the staged files, commit history, author email and release assets for real entity IDs, layouts, image URLs, metadata and credentials.
 
 See [Architecture](docs/ARCHITECTURE.md) for the source layout and data flow.
 
