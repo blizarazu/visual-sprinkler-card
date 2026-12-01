@@ -2,7 +2,9 @@
 
 A dashboard card for Home Assistant that shows sprinkler heads and drip lines on a garden photo or plan. It animates sprinklers and drip lines as their zones report watering. The visual editor lets you place heads, set their reach and direction, and draw drip lines.
 
-![Visual Sprinkler Card and its editor showing a fictional garden plan with sprinkler coverage and drip lines](docs/demo.png)
+![Home Assistant dashboard showing active sprinklers and drip lines over a garden image](docs/demo.png)
+
+The screenshots were captured in Home Assistant 2026.11.2 with test entities and a [generated image of a fictional garden](docs/demo-garden.webp).
 
 ## Installation
 
@@ -40,6 +42,8 @@ The package declares Home Assistant 2026.8.0 as its minimum version. If you alre
 **Simulate watering** previews all zones or one selected zone while you edit, without operating any devices. The selected sprinkler can also be previewed on its own. Delete or Backspace removes the selected sprinkler or line, or undoes a point in a draft. Escape cancels a draft or clears the selection.
 
 On the dashboard, tap a sprinkler marker, a drip trace or a zone button to start or stop its zone through Home Assistant. The card displays watering while the entity reports `open` or `on`. Inactive drip lines remain visible. With reduced motion enabled, the card shows active irrigation with static graphics.
+
+![Home Assistant card editor with the Irrigation tab open and a sprinkler selected](docs/demo-editor.png)
 
 ### Image privacy
 
